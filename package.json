@@ -1,0 +1,151 @@
+{
+  "name": "vscode-worldbook-reader",
+  "displayName": "世界书速览 (Worldbook Reader)",
+  "description": "极简的 SillyTavern 世界书本地只读快速阅读插件：自动识别世界书 JSON、整本合并阅读、页内查找高亮、一键复制、同目录快捷翻书与侧边跟随预览。",
+  "version": "1.0.0",
+  "publisher": "GalliumWang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GalliumWang/vscode-worldbook-reader"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "sillytavern",
+    "worldbook",
+    "lorebook",
+    "world-info",
+    "reader",
+    "json"
+  ],
+  "activationEvents": [
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "onCustomEditor:worldbookReader.editor",
+    "onCommand:worldbookReader.openInReader",
+    "onCommand:worldbookReader.openSidePreview",
+    "onCommand:worldbookReader.toggleAutoOpen"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "worldbookReader.editor",
+        "displayName": "世界书速览",
+        "selector": [
+          {
+            "filenamePattern": "*.json"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "worldbookReader.openInReader",
+        "title": "世界书速览: 在阅读视图中打开",
+        "icon": "$(book)"
+      },
+      {
+        "command": "worldbookReader.openSource",
+        "title": "世界书速览: 查看 JSON 源码",
+        "icon": "$(json)"
+      },
+      {
+        "command": "worldbookReader.openSidePreview",
+        "title": "世界书速览: 侧边跟随预览",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "worldbookReader.toggleAutoOpen",
+        "title": "世界书速览: 切换自动识别世界书 JSON"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "worldbookReader.openInReader",
+          "when": "resourceExtname == .json && activeCustomEditorId != worldbookReader.editor",
+          "group": "navigation@1"
+        },
+        {
+          "command": "worldbookReader.openSidePreview",
+          "when": "resourceExtname == .json && activeCustomEditorId != worldbookReader.editor",
+          "group": "navigation@2"
+        },
+        {
+          "command": "worldbookReader.openSource",
+          "when": "activeCustomEditorId == worldbookReader.editor",
+          "group": "navigation@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "worldbookReader.openInReader",
+          "when": "resourceExtname == .json",
+          "group": "navigation@1"
+        },
+        {
+          "command": "worldbookReader.openSidePreview",
+          "when": "resourceExtname == .json",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "worldbookReader.openSidePreview",
+        "key": "ctrl+k w",
+        "mac": "cmd+k w",
+        "when": "resourceExtname == .json"
+      }
+    ],
+    "configuration": {
+      "title": "世界书速览 (Worldbook Reader)",
+      "properties": {
+        "worldbookReader.autoOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "打开 JSON 文件时自动检测是否为 SillyTavern 世界书，若是则自动切换为只读阅读视图（不影响普通 JSON 文件）。"
+        },
+        "worldbookReader.defaultShowHeaders": {
+          "type": "boolean",
+          "default": true,
+          "description": "默认显示每个条目的标题与关键词分隔线。"
+        },
+        "worldbookReader.defaultIncludeDisabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "默认包含已禁用的条目。"
+        },
+        "worldbookReader.fontSize": {
+          "type": "number",
+          "default": 14,
+          "minimum": 11,
+          "maximum": 28,
+          "description": "阅读区正文字号（px）。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/worldbookParser.test.mjs",
+    "package": "npm run build && npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.2",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}
