@@ -2,7 +2,7 @@
   "name": "vscode-worldbook-reader",
   "displayName": "世界书速览 (Worldbook Reader)",
   "description": "极简的 SillyTavern 世界书本地只读快速阅读插件：自动识别世界书 JSON、整本合并阅读、页内查找高亮、一键复制、同目录快捷翻书与侧边跟随预览。",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "GalliumWang",
   "license": "MIT",
   "repository": {
@@ -126,10 +126,10 @@
         },
         "worldbookReader.fontSize": {
           "type": "number",
-          "default": 14,
-          "minimum": 11,
-          "maximum": 28,
-          "description": "阅读区正文字号（px）。"
+          "default": 0,
+          "minimum": 0,
+          "maximum": 48,
+          "description": "阅读区正文字号（px）。设为 0 时自动跟随 VS Code 编辑器的 editor.fontSize 设置。"
         }
       }
     }

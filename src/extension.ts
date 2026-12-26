@@ -101,10 +101,13 @@ export function activate(context: vscode.ExtensionContext): void {
         }),
     );
 
-    // React to configuration changes (e.g., fontSize)
+    // React to configuration changes (e.g., worldbookReader.* or editor.fontSize)
     context.subscriptions.push(
         vscode.workspace.onDidChangeConfiguration((event) => {
-            if (event.affectsConfiguration('worldbookReader')) {
+            if (
+                event.affectsConfiguration('worldbookReader') ||
+                event.affectsConfiguration('editor.fontSize')
+            ) {
                 editorProvider.broadcastSettings();
                 sidePreview.syncSettings();
             }

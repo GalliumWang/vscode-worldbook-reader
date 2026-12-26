@@ -52,4 +52,4 @@ npm run package
 - `worldbookReader.autoOpen`：是否自动识别并切换世界书 JSON（默认 `true`）
 - `worldbookReader.defaultShowHeaders`：默认是否显示条目分隔标题（默认 `true`）
 - `worldbookReader.defaultIncludeDisabled`：默认是否包含已禁用条目（默认 `true`）
-- `worldbookReader.fontSize`：阅读区正文字号（默认 `14` px）
+- `worldbookReader.fontSize`：阅读区正文字号（px）；设为 `0`（默认）时自动跟随 VS Code 的 `editor.fontSize` 设置

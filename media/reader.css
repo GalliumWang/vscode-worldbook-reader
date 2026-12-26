@@ -210,7 +210,7 @@ body {
 }
 
 .wbr-entry-sep {
-    font-size: 12px;
+    font-size: max(12px, calc(var(--wbr-font-size) - 2px));
     font-weight: 600;
     opacity: 0.85;
     padding: 4px 0;

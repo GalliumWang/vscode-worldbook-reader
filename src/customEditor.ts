@@ -47,7 +47,17 @@ export class WorldbookEditorProvider
             PREF_INCLUDE_DISABLED,
             cfg.get<boolean>('defaultIncludeDisabled', true),
         );
-        const fontSize = cfg.get<number>('fontSize', 14);
+        const customFontSize = Number(cfg.get<number>('fontSize', 0));
+        const editorFontSize = Number(
+            vscode.workspace.getConfiguration('editor').get<number>('fontSize', 14),
+        );
+        const rawFontSize =
+            Number.isFinite(customFontSize) && customFontSize > 0
+                ? customFontSize
+                : Number.isFinite(editorFontSize) && editorFontSize > 0
+                    ? editorFontSize
+                    : 14;
+        const fontSize = Math.max(10, Math.min(48, rawFontSize));
         return { showHeaders, includeDisabled, fontSize };
     }
 

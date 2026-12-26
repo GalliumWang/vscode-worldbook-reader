@@ -91,7 +91,11 @@
     }
 
     function applySettingsToDom() {
-        document.documentElement.style.setProperty('--wbr-font-size', `${state.fontSize}px`);
+        const sizePx = `${state.fontSize}px`;
+        document.documentElement.style.setProperty('--wbr-font-size', sizePx);
+        if (els.readerBody) {
+            els.readerBody.style.fontSize = sizePx;
+        }
         if (els.toggleHeaders) els.toggleHeaders.checked = state.showHeaders;
         if (els.toggleDisabled) els.toggleDisabled.checked = state.includeDisabled;
     }
